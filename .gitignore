@@ -3,3 +3,4 @@
 personal/
 *copy/
 !mitekle-nautilus-desktop-gui/
+.DS_Store
