@@ -1,0 +1,62 @@
+# image: nvidia/cuda:12.4.1-cudnn-devel-ubuntu20.04
+# image: nvidia/12.8.1-cudnn-devel-ubuntu20.04
+
+# Tip -> Find and replace "jonathan-autogen" with the PVC name
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mitekle-task2-deployment
+  labels:
+    k8s-app: mitekle-task2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      k8s-app: mitekle-task2
+  template:
+    metadata:
+      labels:
+        k8s-app: mitekle-task2
+    spec:
+      containers:
+      - name: mitekle-task2
+        image: pytorch/pytorch
+        command: ["sleep", "infinity"]
+        resources:
+          limits:
+            memory: 4Gi
+            cpu: 2
+            nvidia.com/gpu: 1
+          requests:
+            memory: 4Gi
+            cpu: 2
+            nvidia.com/gpu: 1
+        volumeMounts:
+        - mountPath: /data
+          name: task2-vol
+        # - mountPath: /shapenet
+        #   name: vol2
+      volumes:
+      - name: task2-vol
+        persistentVolumeClaim:
+          claimName: mitekle-task2
+      # - name: vol2
+      #   persistentVolumeClaim:
+      #     claimName: jonathan-shapenet
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: nvidia.com/gpu.product
+      #           operator: In
+      #           values:
+      #           - NVIDIA-L40
+      #         - key: kubernetes.io/hostname
+      #           operator: In
+      #           values:
+      #           - k8s-gpu-5.ucsc.edu
+      tolerations:
+      - effect: NoSchedule
+        key: nautilus.io/gilpin-lab
+        operator: Exists

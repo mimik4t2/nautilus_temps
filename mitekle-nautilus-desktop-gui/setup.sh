@@ -2,9 +2,9 @@
 set -eu
 cd "$(dirname "$0")"
 
-NAME=cruzid-desktop # Change this to your cruzid
-POD_NAME=cruzid-carla # Change this to your cruzid
-CACHE_NAME=cruzid-carla-cache # Change this to your cruzid
+NAME=mitekle-desktop # Change this to your cruzid
+POD_NAME=mitekle-carla # Change this to your cruzid
+CACHE_NAME=mitekle-carla-cache # Change this to your cruzid
 
 if [ "${1:-}" = 1 ]; then
     kubectl delete deployment $NAME

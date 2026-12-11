@@ -1,22 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: cruzid-desktop # Change this to your cruzid
+  name: mitekle-desktop # Change this to your cruzid
 spec:
   replicas: 1
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app: cruzid-desktop # Change this to your cruzid
+      app: mitekle-desktop # Change this to your cruzid
   template:
     metadata:
       labels:
-        app: cruzid-desktop # Change this to your cruzid
+        app: mitekle-desktop # Change this to your cruzid
     spec:
-      hostname: cruzid-desktop # Change this to your cruzid
+      hostname: mitekle-desktop # Change this to your cruzid
       containers:
-      - name: cruzid-desktop # Change this to your cruzid
+      - name: mitekle-desktop # Change this to your cruzid
         # Pinned to the image verified with x264enc and the TURN adapter.
         image: ghcr.io/selkies-project/nvidia-glx-desktop@sha256:db1f2e3fa8f47c7b6b2c1040e59dbddf2c67d5f6751ce0a4fb3acd64339209ce
         env:
@@ -137,10 +137,10 @@ spec:
         emptyDir: {}
       - name: cache-vol
         persistentVolumeClaim:
-          claimName: cruzid-carla-cache # Change this to your cruzid
+          claimName: mitekle-carla-cache # Change this to your cruzid
       - name: root-vol
         persistentVolumeClaim:
-          claimName: cruzid-carla # Change this to your cruzid
+          claimName: mitekle-carla # Change this to your cruzid
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:

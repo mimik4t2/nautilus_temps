@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: cruzid-carla-cache # Change this to your cruzid
+  name: mitekle-carla-cache # Change this to your cruzid
 spec:
   storageClassName: rook-ceph-block
   accessModes:

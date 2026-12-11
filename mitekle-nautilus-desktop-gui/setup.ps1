@@ -10,9 +10,9 @@ function Invoke-Kubectl {
 }
 
 # Change these to your cruzid
-$NAME = "cruzid-desktop"
-$POD_NAME = "cruzid-carla"
-$CACHE_NAME = "cruzid-carla-cache"
+$NAME = "mitekle-desktop"
+$POD_NAME = "mitekle-carla"
+$CACHE_NAME = "mitekle-carla-cache"
 
 # Ensure an argument was provided
 if ($args.Count -lt 1) {
